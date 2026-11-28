@@ -1,1 +1,105 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Alien Cat Dumball - discover browser games for PC and mobile.">
+<title>Alien Cat Dumball | Games</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090b18;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(135deg,#28205c,#101a39)}
+header h1{font-size:clamp(25px,6vw,42px);margin:5px}
+header p{color:#c4baff}
+main{max-width:1100px;margin:auto;padding:20px}
+input,select{width:100%;padding:14px;border-radius:10px;background:#171a30;color:white;border:1px solid #494477}
+.filters{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:20px 0}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px}
+.card{background:#171a30;border:1px solid #34375e;border-radius:14px;padding:16px;text-align:center}
+.emoji{font-size:38px}
+button{background:#7160ef;color:white;border:0;border-radius:9px;padding:11px;cursor:pointer;font-weight:bold}
+.play{display:block;width:100%;margin-top:12px;text-decoration:none;background:#7160ef;color:white;padding:11px;border-radius:9px}
+.card p{color:#aeb1ce;font-size:13px}
+.count{color:#aaa;text-align:center;margin:18px}
+footer{text-align:center;color:#8589a8;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<h1>👽 ALIEN CAT DUMBALL</h1>
+<p>YOUR GALAXY OF GAMES 🚀</p>
+</header>
+<main>
+<h2>🎮 Game Library</h2>
+<div class="filters">
+<input id="search" placeholder="🔎 Search games..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="All">All categories</option>
+<option>Arcade</option>
+<option>Action</option>
+<option>Puzzle</option>
+<option>Racing</option>
+<option>Sports</option>
+<option>Strategy</option>
+</select>
+</div>
+<div class="count" id="count"></div>
+<div class="games" id="games"></div>
+</main>
+<footer>👽 ALIEN CAT DUMBALL © 2026</footer>
+<script>
+const games=[
+["2048","🧩","Puzzle","https://play2048.co/"],
+["Hextris","🔷","Puzzle","https://hextris.io/"],
+["Cookie Clicker","🍪","Arcade","https://orteil.dashnet.org/cookieclicker/"],
+["Little Alchemy 2","⚗️","Puzzle","https://littlealchemy2.com/"],
+["Chess","♟️","Strategy","https://www.chess.com/play/computer"],
+["Krunker","🔫","Action","https://krunker.io/"],
+["Slither.io","🐍","Arcade","https://slither.io/"],
+["Agar.io","🔵","Arcade","https://agar.io/"],
+["Tetris","🧱","Puzzle","https://tetris.com/play-tetris"],
+["CrazyGames","🎮","Arcade","https://www.crazygames.com/"],
+["Poki","🌟","Arcade","https://poki.com/"],
+["itch.io","👾","Action","https://itch.io/games"],
+["Scratch Games","🐱","Arcade","https://scratch.mit.edu/explore/projects/games/"],
+["GeoGuessr","🌍","Strategy","https://www.geoguessr.com/"],
+["Retro Bowl","🏈","Sports","https://www.retrobowl.com/"]
+];
+
+const extraNames=["Space Adventure","Alien Runner","Pixel Quest","Turbo Racing","Galaxy Puzzle"];
+for(let i=0;i<100;i++){
+ let name=extraNames[i%extraNames.length]+" "+(i+1);
+ games.push([name,"👽",["Arcade","Action","Racing","Puzzle","Sports"][i%5],""]);
+}
+
+let favourites=JSON.parse(localStorage.getItem("alienFavourites")||"[]");
+
+function render(){
+ let q=document.getElementById("search").value.toLowerCase();
+ let cat=document.getElementById("category").value;
+ let filtered=games.filter(g=>g[0].toLowerCase().includes(q)&&(cat==="All"||g[2]===cat));
+ document.getElementById("count").textContent=filtered.length+" games found";
+ document.getElementById("games").innerHTML=filtered.map(g=>{
+ let url=g[3];
+ let fav=favourites.includes(g[0]);
+ return `<div class="card">
+ <div class="emoji">${g[1]}</div>
+ <h3>${g[0]}</h3>
+ <p>${g[2]}</p>
+ ${url?`<a class="play" href="${url}" target="_blank" rel="noopener">PLAY NOW</a>`:'<p>Coming soon</p>'}
+ <button onclick="toggleFavourite('${g[0]}')">${fav?"★ Saved":"☆ Favourite"}</button>
+ </div>`;
+ }).join("");
+}
+function toggleFavourite(name){
+ if(favourites.includes(name))favourites=favourites.filter(x=>x!==name);
+ else favourites.push(name);
+ localStorage.setItem("alienFavourites",JSON.stringify(favourites));
+ render();
+}
+render();
+</script>
+</body>
+</html>
